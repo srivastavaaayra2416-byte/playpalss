@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: playpals
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn --chdir backend -w 1 --threads 100 app:app
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        fromDatabase:
+          name: playpals-db
+          property: connectionString
+databases:
+  - name: playpals-db
+    plan: free
